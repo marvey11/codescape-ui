@@ -27,6 +27,7 @@
   ],
   "scripts": {
     "build": "npm run typecheck && vite build && tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "check:all": "npm run typecheck && npm run lint && npm run lint:md && npm run format:check && npm run test",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "lint:md": "markdownlint-cli2 \"README.md\" \"AGENTS.md\" \"CHANGELOG.md\"",
@@ -89,6 +90,9 @@
   },
   "allowScripts": {
     "esbuild@0.28.2": true
+  },
+  "overrides": {
+    "glob": "^14.0.6"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
